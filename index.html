@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإذاعة القرآنية - Quran Radio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a5e25;
+            --secondary-color: #2e7d32;
+            --gold-color: #d4af37;
+            --dark-bg: #0d1b0f;
+            --card-bg: #1a291c;
+            --text-color: #f5f5f5;
+            --secondary-text: #cccccc;
+            --hover-effect: rgba(212, 175, 55, 0.2);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #163020 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+            background-attachment: fixed;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, rgba(26, 94, 37, 0.9), rgba(42, 120, 50, 0.9));
+            padding: 20px;
+            border-bottom: 2px solid var(--gold-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            border-radius: 0 0 15px 15px;
+            margin-bottom: 30px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            color: var(--gold-color);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        
+        .site-title {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .telegram-btn {
+            background: linear-gradient(to bottom, #2AABEE, #229ED9);
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .telegram-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(to bottom, #39b2e4, #2AABEE);
+        }
+        
+        /* Now Playing */
+        .now-playing {
+            background: linear-gradient(135deg, rgba(26, 41, 28, 0.9) 0%, rgba(33, 67, 39, 0.9) 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 0 auto 30px;
+            max-width: 700px;
+            border: 1px solid var(--gold-color);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+        
+        .station-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .station-icon {
+            font-size: 2rem;
+            color: var(--gold-color);
+        }
+        
+        .station-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+        
+        .station-description {
+            font-size: 1rem;
+            color: var(--secondary-text);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .control-btn {
+            background: linear-gradient(to bottom, var(--primary-color), #14421d);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .control-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .control-btn.play {
+            background: linear-gradient(to bottom, var(--gold-color), #b8941f);
+            color: var(--dark-bg);
+            font-weight: bold;
+        }
+        
+        .control-btn.stop {
+            background: linear-gradient(to bottom, #c62828, #8e0000);
+        }
+        
+        /* Radio Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, rgba(26, 41, 28, 0.9) 0%, rgba(33, 67, 39, 0.9) 100%);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            opacity: 0;
+            transform: translateY(20px);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+            border-color: var(--gold-color);
+        }
+        
+        .card-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            margin: 10px 0;
+            text-align: center;
+            color: var(--text-color);
+            font-weight: bold;
+            flex-grow: 1;
+        }
+        
+        .card-description {
+            font-size: 0.9rem;
+            color: var(--secondary-text);
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .card-btn {
+            background: linear-gradient(to bottom, var(--primary-color), #14421d);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-btn:hover {
+            background: linear-gradient(to bottom, var(--secondary-color), #1b5e20);
+        }
+        
+        .card-btn.playing {
+            background: linear-gradient(to bottom, var(--gold-color), #b8941f);
+            color: var(--dark-bg);
+            font-weight: bold;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, rgba(26, 94, 37, 0.9), rgba(42, 120, 50, 0.9));
+            padding: 20px;
+            text-align: center;
+            margin-top: 50px;
+            border-top: 2px solid var(--gold-color);
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .copyright {
+            font-size: 1rem;
+            color: white;
+            margin-bottom: 10px;
+        }
+        
+        .credits {
+            font-size: 0.9rem;
+            color: var(--secondary-text);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+            
+            .site-title {
+                font-size: 1.8rem;
+            }
+            
+            .controls {
+                flex-wrap: wrap;
+            }
+            
+            .control-btn {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .controls {
+                flex-direction: column;
+            }
+            
+            .control-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <i class="logo fas fa-radio"></i>
+                    <h1 class="site-title">الإذاعة القرآنية</h1>
+                </div>
+                <a href="https://t.me/S_S_F3" class="telegram-btn" target="_blank">
+                    <i class="fab fa-telegram"></i> تواصل مع المطور
+                </a>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <!-- Now Playing -->
+        <div class="now-playing" id="nowPlaying">
+            <div class="station-info">
+                <i class="station-icon fas fa-broadcast-tower"></i>
+                <div>
+                    <div class="station-name" id="stationName">إذاعة القرآن الكريم من القاهرة</div>
+                    <div class="station-description" id="stationDescription">استمع إلى أجمل التلاوات القرآنية</div>
+                </div>
+            </div>
+            <div class="controls">
+                <button class="control-btn" onclick="toggleMute()" id="muteBtn">
+                    <i class="fas fa-volume-up"></i> كتم الصوت
+                </button>
+                <button class="control-btn stop" onclick="stopRadio()">
+                    <i class="fas fa-stop"></i> إيقاف
+                </button>
+            </div>
+        </div>
+        
+        <!-- Radio Section -->
+        <div class="grid" id="stationsGrid">
+            <!-- المحطات الأساسية -->
+            <div class="card">
+                <img class="card-img" src="https://7nen.do.am/_ph/6/1/660752318.jpg" alt="إذاعة القاهرة">
+                <h3 class="card-title">إذاعة القرآن الكريم من القاهرة</h3>
+                <p class="card-description">بث مباشر من مصر</p>
+                <button class="card-btn" onclick="playRadio('https://stream.radiojar.com/8s5u5tpdtwzuv', 'إذاعة القرآن الكريم من القاهرة', 'بث مباشر من مصر')">
+                    <i class="fas fa-play"></i> تشغيل
+                </button>
+            </div>
+            
+            <div class="card">
+                <img class="card-img" src="https://7nen.do.am/_ph/6/1/730393383.jpg" alt="إذاعة السعودية">
+                <h3 class="card-title">إذاعة القرآن الكريم من السعودية</h3>
+                <p class="card-description">أجمل التلاوات من المملكة</p>
+                <button class="card-btn" onclick="playRadio('https://backup.qurango.net/radio/abdulrahman_alsudaes/%D8%A3%D8%AB%D9%8A%D8%B1%20%D8%B1%D8%A7%D8%AD%D9%8A%D9%88.mp3', 'إذاعة القرآن الكريم من السعودية', 'أجمل التلاوات من المملكة')">
+                    <i class="fas fa-play"></i> تشغيل
+                </button>
+            </div>
+            
+            <div class="card">
+                <img class="card-img" src="https://7nen.do.am/_ph/6/1/288946560.jpg" alt="إذاعة الرقية">
+                <h3 class="card-title">إذاعة الرقية الشرعية</h3>
+                <p class="card-description">الرقية الشرعية من القرآن والسنة</p>
+                <button class="card-btn" onclick="playRadio('https://qurango.net/radio/roqiah', 'إذاعة الرقية الشرعية', 'الرقية الشرعية من القرآن والسنة')">
+                    <i class="fas fa-play"></i> تشغيل
+                </button>
+            </div>
+            
+            <!-- المحطات الإضافية من الملف المرفق -->
+            <div class="card">
+                <img class="card-img" src="https://7nen.do.am/_ph/6/1/979378293.jpg" alt="الشيخ أحمد العجمي">
+                <h3 class="card-title">تلاوات الشيخ أحمد العجمي</h3>
+                <p class="card-description">أجمل التلاوات بصوت الشيخ العجمي</p>
+                <button class="card-btn" onclick="playRadio('https://qurango.net/radio/ahmad_alajmy.mp3', 'تلاوات الشيخ أحمد العجمي', 'أجمل التلاوات بصوت الشيخ العجمي')">
+                    <i class="fas fa-play"></i> تشغيل
+                </button>
+            </div>
+            
+            <div class="card">
+                <img class="card-img" src="https://7nen.do.am/_ph/6/1/526518923.jpg" alt="الشيخ مشاري راشد">
+                <h3 class="card-title">تلاوات الشيخ مشاري راشد</h3>
+                <p class="card-description">تلاوات عطرة بصوت الشيخ مشاري</p>
+                <button class="card-btn" onclick="playRadio('https://qurango.net/radio/mishary_alafasi.mp3', 'تلاوات الشيخ مشاري راشد', 'تلاوات عطرة بصوت الشيخ مشاري')">
+                    <i class="fas fa-play"></i> تشغيل
+                </button>
+            </div>
+            
+            <div class="card">
+                <img class="card-img" src="https://7nen.do.am/_ph/6/1/844452129.jpg" alt="الشيخ محمد جبريل">
+                <h3 class="card-title">تلاوات الشيخ محمد جبريل</h3>
+                <p class="card-description">أجمل التلاوات بصوت الشيخ جبريل</p>
+                <button class="card-btn" onclick="playRadio('https://backup.qurango.net/radio/mohammed_jibreel', 'تلاوات الشيخ محمد جبريل', 'أجمل التلاوات بصوت الشيخ جبريل')">
+                    <i class="fas fa-play"></i> تشغيل
+                </button>
+            </div>
+            
+            <div class="card">
+                <img class="card-img" src="https://7nen.do.am/_ph/6/1/986606135.jpg" alt="الشيخ المنشاوي">
+                <h3 class="card-title">تلاوات الشيخ المنشاوي</h3>
+                <p class="card-description">تلاوات بصوت الشيخ المنشاوي</p>
+                <button class="card-btn" onclick="playRadio('https://backup.qurango.net/radio/mohammed_siddiq_alminshawi/%D8%A3%D8%AB%D9%8A%D8%B1%20%D8%B1%D8%A7%D8%AD%D9%8A%D9%88.mp3', 'تلاوات الشيخ المنشاوي', 'تلاوات بصوت الشيخ المنشاوي')">
+                    <i class="fas fa-play"></i> تشغيل
+                </button>
+            </div>
+            
+            <div class="card">
+                <img class="card-img" src="https://7nen.do.am/_ph/6/1/788498118.jpg" alt="الشيخ عبدالباسط">
+                <h3 class="card-title">تلاوات الشيخ عبدالباسط</h3>
+                <p class="card-description">تلاوات بصوت الشيخ عبدالباسط عبدالصمد</p>
+                <button class="card-btn" onclick="playRadio('https://qurango.net/radio/abdulbasit_abdulsamad.mp3', 'تلاوات الشيخ عبدالباسط', 'تلاوات بصوت الشيخ عبدالباسط عبدالصمد')">
+                    <i class="fas fa-play"></i> تشغيل
+                </button>
+            </div>
+            
+            <div class="card">
+                <img class="card-img" src="https://7nen.do.am/_ph/6/1/650079361.jpg" alt="الشيخ الحصري">
+                <h3 class="card-title">تلاوات الشيخ الحصري</h3>
+                <p class="card-description">تلاوات بصوت الشيخ محمود خليل الحصري</p>
+                <button class="card-btn" onclick="playRadio('https://backup.qurango.net/radio/mahmoud_khalil_alhussary', 'تلاوات الشيخ الحصري', 'تلاوات بصوت الشيخ محمود خليل الحصري')">
+                    <i class="fas fa-play"></i> تشغيل
+                </button>
+            </div>
+            
+            <div class="card">
+                <img class="card-img" src="https://7nen.do.am/_ph/6/1/695351424.jpg" alt="الشيخ إدريس أبكر">
+                <h3 class="card-title">تلاوات الشيخ إدريس أبكر</h3>
+                <p class="card-description">تلاوات بصوت الشيخ إدريس أبكر</p>
+                <button class="card-btn" onclick="playRadio('https://backup.qurango.net/radio/idrees_abkr', 'تلاوات الشيخ إدريس أبكر', 'تلاوات بصوت الشيخ إدريس أبكر')">
+                    <i class="fas fa-play"></i> تشغيل
+                </button>
+            </div>
+            
+            <div class="card">
+                <img class="card-img" src="https://7nen.do.am/_ph/6/1/592190149.jpg" alt="الشيخ محمود علي البنا">
+                <h3 class="card-title">تلاوات الشيخ محمود علي البنا</h3>
+                <p class="card-description">تلاوات بصوت الشيخ محمود علي البنا</p>
+                <button class="card-btn" onclick="playRadio('https://backup.qurango.net/radio/mahmoud_ali__albanna', 'تلاوات الشيخ محمود علي البنا', 'تلاوات بصوت الشيخ محمود علي البنا')">
+                    <i class="fas fa-play"></i> تشغيل
+                </button>
+            </div>
+            
+            <div class="card">
+                <img class="card-img" src="https://7nen.do.am/_ph/6/1/613525566.jpg" alt="الشيخ سعد الغامدي">
+                <h3 class="card-title">تلاوات الشيخ سعد الغامدي</h3>
+                <p class="card-description">تلاوات بصوت الشيخ سعد الغامди</p>
+                <button class="card-btn" onclick="playRadio('https://backup.qurango.net/radio/saad_alghamdi', 'تلاوات الشيخ سعد الغامدي', 'تلاوات بصوت الشيخ سعد الغامدي')">
+                    <i class="fas fa-play"></i> تشغيل
+                </button>
+            </div>
+            
+            <div class="card">
+                <img class="card-img" src="https://7nen.do.am/_ph/6/1/49597189.jpg" alt="الشيخ مصطفى إسماعيل">
+                <h3 class="card-title">تلاوات الشيخ مصطفى إسماعيل</h3>
+                <p class="card-description">تلاوات بصوت الشيخ مصطفى إسماعيل</p>
+                <button class="card-btn" onclick="playRadio('https://backup.qurango.net/radio/mustafa_ismail', 'تلاوات الشيخ مصطفى إسماعيل', 'تلاوات بصوت الشيخ مصطفى إسماعيل')">
+                    <i class="fas fa-play"></i> تشغيل
+                </button>
+            </div>
+            
+            <div class="card">
+                <img class="card-img" src="https://7nen.do.am/_ph/6/1/586864154.jpg" alt="الشيخ مصطفى اللاهوني">
+                <h3 class="card-title">تلاوات الشيخ مصطفى اللاهوني</h3>
+                <p class="card-description">تلاوات بصوت الشيخ مصطفى اللاهوني</p>
+                <button class="card-btn" onclick="playRadio('https://backup.qurango.net/radio/mustafa_allahoni', 'تلاوات الشيخ مصطفى اللاهوني', 'تلاوات بصوت الشيخ مصطفى اللاهوني')">
+                    <i class="fas fa-play"></i> تشغيل
+                </button>
+            </div>
+            
+            <div class="card">
+                <img class="card-img" src="https://7nen.do.am/_ph/6/1/397155617.jpg" alt="الشيخ عبدالرحمن الشحات">
+                <h3 class="card-title">تلاوات الشيخ عبدالرحمن الشحات</h3>
+                <p class="card-description">تلاوات بصوت الشيخ عبدالرحمن الشحات</p>
+                <button class="card-btn" onclick="playRadio('https://backup.qurango.net/radio/a_alshahhat', 'تلاوات الشيخ عبدالرحمن الشحات', 'تلاوات بصوت الشيخ عبدالرحمن الشحات')">
+                    <i class="fas fa-play"></i> تشغيل
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="copyright">© 2025 الإذاعة القرآنية - Quran Radio</div>
+            <div class="credits">تم التطوير بواسطة SAIF | جميع الحقوق محفوظة</div>
+        </div>
+    </footer>
+    
+    <audio id="radioPlayer" controls style="display:none;"></audio>
+
+    <script>
+        // عناصر DOM
+        const radioPlayer = document.getElementById('radioPlayer');
+        const nowPlayingDiv = document.getElementById('nowPlaying');
+        const stationNameEl = document.getElementById('stationName');
+        const stationDescriptionEl = document.getElementById('stationDescription');
+        const muteBtn = document.getElementById('muteBtn');
+        const cardBtns = document.querySelectorAll('.card-btn');
+        
+        let isMuted = false;
+        let currentStation = null;
+        
+        // تشغيل الراديو
+        function playRadio(url, name, description) {
+            // إيقاف أي محطة تعمل حالياً
+            stopRadio();
+            
+            // إزالة حالة التشغيل من جميع الأزرار
+            cardBtns.forEach(btn => {
+                btn.classList.remove('playing');
+                btn.innerHTML = '<i class="fas fa-play"></i> تشغيل';
+            });
+            
+            // تعيين حالة التشغيل للزر المحدد
+            event.target.classList.add('playing');
+            event.target.innerHTML = '<i class="fas fa-pause"></i> إيقاف مؤقت';
+            
+            // تشغيل المحطة الجديدة
+            radioPlayer.src = url;
+            radioPlayer.play()
+                .then(() => {
+                    stationNameEl.textContent = name;
+                    stationDescriptionEl.textContent = description;
+                    nowPlayingDiv.style.display = 'block';
+                    currentStation = url;
+                    
+                    // تحريك العناصر
+                    animateCards();
+                })
+                .catch(error => {
+                    alert('حدث خطأ في تشغيل المحطة. يرجى المحاولة مرة أخرى.');
+                    console.error('Error playing radio:', error);
+                    
+                    // إعادة تعيين الزر
+                    event.target.classList.remove('playing');
+                    event.target.innerHTML = '<i class="fas fa-play"></i> تشغيل';
+                });
+        }
+        
+        // إيقاف الراديو
+        function stopRadio() {
+            if (radioPlayer.src) {
+                radioPlayer.pause();
+                radioPlayer.src = "";
+                
+                // إزالة حالة التشغيل من جميع الأزرار
+                cardBtns.forEach(btn => {
+                    btn.classList.remove('playing');
+                    btn.innerHTML = '<i class="fas fa-play"></i> تشغيل';
+                });
+                
+                nowPlayingDiv.style.display = 'none';
+                currentStation = null;
+            }
+        }
+        
+        // كتم الصوت
+        function toggleMute() {
+            isMuted = !isMuted;
+            radioPlayer.muted = isMuted;
+            muteBtn.innerHTML = isMuted ? 
+                '<i class="fas fa-volume-mute"></i> إلغاء الكتم' : 
+                '<i class="fas fa-volume-up"></i> كتم الصوت';
+        }
+        
+        // تأثير الظهور للبطاقات
+        function animateCards() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        }
+        
+        // تهيئة الصفحة عند التحميل
+        window.addEventListener('load', () => {
+            animateCards();
+        });
+    </script>
+</body>
+</html>
